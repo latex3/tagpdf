@@ -494,21 +494,6 @@
 %    \end{macrocode}
 % \end{macro}
 %
-% \begin{macro}{ \@@_mc_bmc:n,\@@_mc_emc:,\@@_mc_bdc:nn}
-% These are the low-level commands. There are now equal to the
-% pdfmanagement commands generic mode, but we use an indirection
-% in case luamode need something else.
-% change 04.08.2018: the commands do not check the validity of the arguments or try
-% to escape them, this should be done before using them.
-% change 2023-08-18: we are delaying the writing to the shipout.
-%    \begin{macrocode}
-% #1 tag, #2 properties
-\cs_set_eq:NN \@@_mc_bmc:n  \pdf_bmc:n
-\cs_set_eq:NN \@@_mc_emc:   \pdf_emc:
-\cs_set_eq:NN \@@_mc_bdc:nn \pdf_bdc:nn
-\cs_set_eq:NN \@@_mc_bdc_shipout:ee \pdf_bdc_shipout:ee
-%    \end{macrocode}
-% \end{macro}
 %
 % \begin{macro}
 %   {
@@ -722,8 +707,23 @@
 %</generic|debug>
 %    \end{macrocode}
 % \end{macro}
-
-%
+% \subsection{Untagged bdc/emc operators}
+% 
+% If other code uses commands like \cs{pdf_bdc:nn} or \cs{pdf_emc:} this should 
+% not be marked as artifacts to avoid faulty nesting.
+% 
+%    \begin{macrocode}
+%<*generic>
+\cs_new_protected:Nn \__tag_untagged_bdcemc:n
+   {
+     \tag_mc_end_push:
+     \tag_suspend:n{}
+      #1
+     \tag_resume:n{}    
+     \tag_mc_begin_pop:n{}
+   }   
+%</generic>   
+%    \end{macrocode}
 % \subsection{Keys}
 % Definitions are different in luamode.
 % |tag| and |raw| are expanded as |\lua_now:e| in lua does it too and

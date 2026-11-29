@@ -1,0 +1,39 @@
+\DocumentMetadata{
+  uncompress,
+  tagging=on,
+  debug={log=vvv}
+}
+\documentclass{article}
+
+\usepackage[ocgcolorlinks]{hyperref}
+\begin{document}\pagestyle{empty}
+\ExplSyntaxOn
+
+\pdf_bdc:nn{OCX}{}
+a
+\pdf_emc:\par 
+
+aaaa\par
+
+\pdf_bdcobject:nn {OC}{__hyp/OCG/Print}\par
+
+a\pdf_emc:\par
+
+a\pdf_bdcobject:nn {OC}{__hyp/OCG/Print}
+a\pdf_emc: y\par
+
+\pdf_bdcobject:nn {OC}{__hyp/OCG/Print}
+\pdf_emc: y\par
+
+%\tagmcbegin{}
+aa
+
+\newpage 
+
+\pdf_bdc:nn{OCX}{}
+a
+\pdf_emc:\par 
+
+
+\ExplSyntaxOff
+\end{document}
