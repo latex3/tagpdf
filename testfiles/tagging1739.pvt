@@ -3,10 +3,11 @@
   tagging=on,
   debug={log=vvv}
 }
+\input{regression-test}
 \documentclass{article}
 
 \usepackage[ocgcolorlinks]{hyperref}
-\begin{document}\pagestyle{empty}
+\begin{document}\pagestyle{empty}\START
 \ExplSyntaxOn
 
 \pdf_bdc:nn{OCX}{}
