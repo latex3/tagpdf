@@ -344,7 +344,10 @@
 \cs_set:Npn\pdf_bdc_property:nn #1 #2 {\@@_untagged_bdcemc:n{\@@_mc_bdc_property:nn{#1}{#2}}}
 \cs_set:Npn\pdf_bdcobject:nn #1 #2 {\@@_untagged_bdcemc:n{\@@_mc_bdcobject:nn{#1}{#2}}}
 \cs_set:Npn\pdf_bdcobject:n #1 {\@@_untagged_bdcemc:n{\@@_mc_bdcobject:n{#1}}}
-\cs_new_protected:Npn\pdf_span:nn #1 #2 {\@@_mc_bdc:nn{Span}{#1}#2\@@_mc_emc:}
+\cs_if_exist:NF \pdf_mc_span:nn
+ {
+   \cs_new_protected:Npn\pdf_mc_span:nn #1 #2 {\@@_mc_bdc:nn{Span}{#1}#2\@@_mc_emc:}
+ }  
 %    \end{macrocode}
 % \end{macro}
 %

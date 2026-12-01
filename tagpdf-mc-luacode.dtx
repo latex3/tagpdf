@@ -417,17 +417,28 @@
         {
           tex.setattribute
            (         
-            luatexbase.attributes.l__tag_untagged_attr,1
+            luatexbase.attributes.l_@@_untagged_attr,1
            )
+          tex.setattribute
+           (
+            "global",         
+            luatexbase.attributes.g_@@_mc_cnt_attr,-2 
+           )  
         }
      #1
     \lua_now:e
         {
           tex.setattribute
             (           
-              luatexbase.attributes.l__tag_untagged_attr,
+              luatexbase.attributes.l_@@_untagged_attr,
               -2147483647
             )
+          tex.setattribute
+           (
+            "global",         
+            luatexbase.attributes.g_@@_mc_cnt_attr,
+            -2147483647 
+           )  
         } 
      \tag_mc_begin:n{}
     }   

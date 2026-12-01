@@ -1243,8 +1243,7 @@ function ltx.@@.func.mark_page_elements (box,mcpagecnt,mccntprev,mcopen,name,mct
        if tagunmarkedbool.mode == truebool.mode then
         @@_log("INFO TAG-NOT-TAGGED: this has not been tagged, using artifact",2)
         if untagged then 
-          -- box.list = @@_insert_bmc_node (box.list,n,"Artifact")
-          -- mcopen = mcopen + 1
+          @@_log("INFO TAG-IGNORED: this bmc/emc has not been tagged",2)
         else          
           box.list = @@_insert_bmc_node (box.list,n,"Artifact")
           mcopen = mcopen + 1
@@ -1254,8 +1253,17 @@ function ltx.@@.func.mark_page_elements (box,mcpagecnt,mccntprev,mcopen,name,mct
        end
       end
       mccntprev = mccnt
-     end
-    end -- end if
+     else 
+        -- check if that can happen!
+        local untagged  = nodegetattribute(n,mcuntaggedattribute)
+        if untagged and mcopen~=0 then             
+          @@_log("INFO TAG-IGNORED: closing emc before untagged bmc/emc",2)        
+          box.list=__tag_insert_emc_node (box.list,n)
+          mcopen = mcopen - 1
+          -- check what happens if there is more than one untagged
+        end      
+     end -- end if mccnt~=mccntprev then
+    end -- end if n.id == HLIST
   end -- end for
   if head then
     mccnthead, mctypehead,taghead = @@_get_mc_cnt_type_tag (head)
