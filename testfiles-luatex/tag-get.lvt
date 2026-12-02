@@ -45,6 +45,15 @@ some text \emph{text} some text\par
   \ASSERT{\blub}{\tag_get:n{struct_num}}
 }  
 
+\TEST{get id}
+{
+  \tag_get:nnN {2}{struct_id}\blub
+  \typeout{\blub}
+  \tag_get:nnN {\tag_get:n{struct_num}}{struct_id}\blub
+  \typeout{\blub}
+  \ASSERT{\blub}{\tag_get:n{struct_id}}
+}
+
 \ExplSyntaxOff
 
 
