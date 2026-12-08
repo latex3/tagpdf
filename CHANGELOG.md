@@ -5,6 +5,10 @@ All notable changes to the `tagpdf` package since the
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 this project uses date-based 'snapshot' version identifiers.
 
+## [Unrelease]
+### Fixed
+ - Don't use `\pdffakespace` in DVI mode, https://github.com/latex3/tagging-project/issues/1760
+
 ## [2026-11-15]
 Version 1.0j
 ### Changed
