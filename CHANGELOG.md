@@ -13,6 +13,9 @@ this project uses date-based 'snapshot' version identifiers.
  - escaping of raw key in luatex, issue #154
  - use of unset variable, issue #153
  
+### Changed
+ - deactivate `\tagpdfsetup` if tagging is suspended, tagging/1762  
+ 
 ## [2026-11-15]
 Version 1.0j
 ### Changed

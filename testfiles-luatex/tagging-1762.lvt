@@ -1,0 +1,14 @@
+\DocumentMetadata{tagging=on}
+\input{regression-test}
+\documentclass{article}
+\usepackage{tabularx}
+\begin{document}
+\START\showoutput
+\begin{tabularx}{\linewidth}{|l|X|}
+\hline
+a &\tagpdfsetup{table/multirow=2}b \\
+c & \\
+\hline
+\end{tabularx}
+\SHOWPDFTAGS
+\end{document}

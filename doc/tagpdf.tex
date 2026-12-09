@@ -464,7 +464,8 @@ The command should normally be used only in the preamble
 
 The key-val list understands at least the following keys. More keys are defined in some of the latex-lab modules; see table~\ref{tab:setupkey} for an overview which also includes older, now deprecated names.
 
-The command is deactivated before the class is loaded if the key |tagging=off| is used in \cs{DocumentMetadata} and then does nothing. 
+The command is deactivated before the class is loaded if the key |tagging=off| is used in \cs{DocumentMetadata} and then does nothing. It is also deactivated
+if tagging is suspended locally.
 
 \begin{description}
 \item[\PrintKeyName{activate/all}] Boolean, initially false. Activates
@@ -2111,7 +2112,7 @@ through a local counter which keeps track of the level.
 The \meta{label} can be used to identify the command in debugging message. The label is not expanded and so can for example be a single command token.
 
 The commands are the L3-layer versions of |\SuspendTagging| and |\ResumeTagging|
-and will be available in the kernel with the 2024 November release. 
+which are provided by the kernel.
 
 \begin{lstlisting}
 \tag_suspend:n{\outercommand}
@@ -2123,22 +2124,6 @@ and will be available in the kernel with the 2024 November release.
 \tag_resume:n{\outercommand}
 \end{lstlisting} 
  
-\begin{docCommands}
- {
-  {doc name=tag_stop:},
-  {doc name=tag_start:},
-  {doc name=tagstop},
-  {doc name=tagstart},
-  {doc name=tag_stop:n,doc parameter=\marg{label}},
-  {doc name=tag_start:n,doc parameter=\marg{label}}
- }
-\end{docCommands}  
-
-These commands are now deprecated in favor or |\tag_suspend:n| and |\tag_resume:n| 
-but are still provided for some time. 
-
-
-
 
 \subsection{Adding tagging to commands}
 

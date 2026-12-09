@@ -55,7 +55,9 @@
 % \cs{tagpdfsetup}\Arg{key val list}
 % \end{syntax}
 % This is the main setup command to adapt the behaviour of tagpdf.
-% It can be used in the preamble and in the document (but not all keys make sense there).
+% It can be used in the preamble and in the document 
+% (but not all keys make sense there).
+% It does nothing if tagging is suspended. 
 % \end{function}
 %
 % \begin{function}{activate (setup-key)}
@@ -315,12 +317,16 @@
 %    \end{macrocode}
 % \section{Setup and preamble commands}
 % \begin{macro}{\tagpdfsetup}
+% \changes{1.0k}{2026-12-09}{Deactivate if tagging is suspended}
 %    \begin{macrocode}
 %<base>\NewDocumentCommand \tagpdfsetup { m }{}
 %<*package>
 \RenewDocumentCommand \tagpdfsetup { m }
   {
-    \keys_set:nn { @@ / setup } { #1 }
+    \if_int_compare:w 0 < \l_@@_tag_suspend_int
+    \else: 
+      \keys_set:nn { @@ / setup } { #1 } 
+    \fi:
   }
 %</package>
 %    \end{macrocode}
