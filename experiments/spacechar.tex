@@ -1,0 +1,27 @@
+\DocumentMetadata{lang=en,pdfstandard=ua-2,tagging=on,uncompress}
+\documentclass{article}
+\showoutput
+\begin{document}
+%       
+\parbox{3mm}{\hspace{0pt}aaa\ensurespacechar bbb} % break point?
+
+\parbox{3mm}{\hspace{0pt}aaa\ensurespacechar\ bbb} % break point?
+%n,n,n= number of visible spaces, space chars pdftex, space chars luatex
+
+0.aaa\ensurespacechar bbb                    %0,1,1   %ok
+
+1.aaa\nobreakspace bbb                       %1,1,1   %ok
+
+2.aaa\nobreakspace\ensurespacechar bbb       %1,1,2   %?
+
+3.aaa \ensurespacechar bb                    %1,1,2   %?
+
+4.aaa\ensurespacechar\ bbb                   %1,1,2   %
+
+5.aaa \ensurespacechar\ bbb                  %2,1,3   %
+
+6.aaa\ensurespacechar\ensurespacechar\ bbb   %1,2,3   %
+
+7.aaa\ensurespacechar\ \ensurespacechar\ bbb %2,2,3   %
+
+\end{document}
