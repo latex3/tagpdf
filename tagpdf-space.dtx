@@ -148,13 +148,13 @@
 %    \end{macrocode}
 % \end{macro}
 %
-% \begin{macro}{\@@_fakespace:}
+% \begin{macro}{\@@_ensurespacechar:}
 % For luatex we need a command for the fake space as equivalent of the pdftex
 % primitive.
 %    \begin{macrocode}
 \sys_if_engine_luatex:T
   {
-    \cs_new_protected:Nn \@@_fakespace:
+    \cs_new_protected:Nn \@@_ensurespacechar:
       {
         \group_begin:
         \lua_now:e{ltx.@@.func.fakespace()}

@@ -168,10 +168,25 @@
 % This part will be regularly revisited to check if the code should go to a
 % better place or can be improved and so can change easily.
 %
-% \subsection{Fake space}
+% \subsection{Real space chars}
+% \begin{function}{\ensurespacechar}
+% This commands ensures that a real space char is inserted in 
+% formats that support this concept (lualatex and pdflatex in pdf mode) 
+% if the creation of real space chars has been activated.
+% Unlike the primitive pdftex command (and its emulations)
+% it force a switch to horizontal mode first. 
+% In engines modes without space char support it inserts a dummy whatsit. 
+% It does not insert a visible space or glue and does not create a break points.
+% 
+%  
+% The kernel will provide a dummy definition starting with 2027-06-01.
+% \end{function}
+% 
 % \begin{function}{\pdffakespace}
 % (lua-only) This provides a lua-version of the |\pdffakespace| primitive of
-% pdftex.
+% pdftex. The use of command is deprected, it is recommended to use \cs{ensurespacechar}
+% instead. Unlike \cs{ensurespacechar} it doesn't switch into horizontal mode. If
+% tagging is active this can lead to untagged or artifacted spaces. 
 % \end{function}
 %
 % \subsection{Tagging of paragraphs}
@@ -744,20 +759,68 @@
    }
 %    \end{macrocode}
 
-% \subsection{Fake space}
+% \subsection{Real space char}
+% \begin{macro}{\ensurespacechar}
+% 
+%    \begin{macrocode}
+\providecommand\ensurespacechar{}
+\sys_if_engine_luatex:TF
+ {
+  \cs_set_protected:Npn \ensurespacechar 
+   {
+    \leavevmode\@@_ensurespacechar:
+   }  
+ }
+ {
+   \sys_if_engine_pdftex:TF
+    {
+      \sys_if_output_pdf:TF
+       {
+         \cs_set_protected:Npn \ensurespacechar
+          { \leavevmode \pdffakespace }
+       }
+       {
+         \cs_set_protected:Npn \ensurespacechar
+          { \leavevmode\@kernel@whatsit }
+       }
+    
+    }
+    {
+      \cs_set_protected:Npn \ensurespacechar
+          { \leavevmode\@kernel@whatsit }
+    }
+ }
+%    \end{macrocode}
+% \end{macro}
+% 
 % \begin{macro}{\pdffakespace}
-% We need a luatex variant for |\pdffakespace|. This should probably go into
-% the kernel at some time. We also provide a no-op version for dvi mode.
+% We provide a luatex variant for |\pdffakespace|. 
+% We also provide a no-op version for dvi mode.
 % The command does nothing in vertical mode. 
 %    \begin{macrocode}
-\bool_if:NT \g_@@_mode_lua_bool
-  {
-    \NewDocumentCommand\pdffakespace { }
-     {
-       \mode_if_vertical:F {\@@_fakespace:}
-     }
-  }
 \providecommand\pdffakespace{}
+\sys_if_engine_luatex:TF
+ {
+  \cs_set_protected:Npn \pdffakespace 
+   {
+    \@@_ensurespacechar:
+   }  
+ }
+ {
+   \sys_if_engine_pdftex:TF
+    {
+      \sys_if_output_pdf:F
+       {
+         \cs_set_protected:Npn \pdffakespace 
+          { \@kernel@whatsit }
+       }
+    
+    }
+    {
+      \cs_set_protected:Npn \pdffakespace 
+          { \@kernel@whatsit }
+    }
+ }
 %    \end{macrocode}
 % \end{macro}
 %
