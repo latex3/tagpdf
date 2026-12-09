@@ -464,7 +464,8 @@ The command should normally be used only in the preamble
 
 The key-val list understands at least the following keys. More keys are defined in some of the latex-lab modules; see table~\ref{tab:setupkey} for an overview which also includes older, now deprecated names.
 
-The command is deactivated before the class is loaded if the key |tagging=off| is used in \cs{DocumentMetadata} and then does nothing. 
+The command is deactivated before the class is loaded if the key |tagging=off| is used in \cs{DocumentMetadata} and then does nothing. It is also deactivated
+if tagging is deactivated/suspended locally.
 
 \begin{description}
 \item[\PrintKeyName{activate/all}] Boolean, initially false. Activates

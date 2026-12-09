@@ -55,7 +55,9 @@
 % \cs{tagpdfsetup}\Arg{key val list}
 % \end{syntax}
 % This is the main setup command to adapt the behaviour of tagpdf.
-% It can be used in the preamble and in the document (but not all keys make sense there).
+% It can be used in the preamble and in the document 
+% (but not all keys make sense there).
+% It does nothing if tagging is not active. 
 % \end{function}
 %
 % \begin{function}{activate (setup-key)}
@@ -315,12 +317,13 @@
 %    \end{macrocode}
 % \section{Setup and preamble commands}
 % \begin{macro}{\tagpdfsetup}
+% \changes{1.0k}{2026-12-09}{Deactivate if tagging is not active}
 %    \begin{macrocode}
 %<base>\NewDocumentCommand \tagpdfsetup { m }{}
 %<*package>
 \RenewDocumentCommand \tagpdfsetup { m }
   {
-    \keys_set:nn { @@ / setup } { #1 }
+    \tag_if_active:T{\keys_set:nn { @@ / setup } { #1 }}
   }
 %</package>
 %    \end{macrocode}
