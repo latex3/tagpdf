@@ -404,6 +404,45 @@
 \cs_new:Npn \@@_get_data_mc_tag: { \g_@@_mc_key_tag_tl }
 %    \end{macrocode}
 % \end{macro}
+% \subsection{Untagged bdc/emc operators}
+% 
+% If other code uses commands like \cs{pdf_bdc:nn} or \cs{pdf_emc:} this should 
+% not be marked as artifacts to avoid faulty nesting.
+% 
+%    \begin{macrocode}
+\cs_new_protected:Nn \@@_untagged_bdcemc:n
+   {
+    \tag_mc_end:
+    \lua_now:e
+        {
+          tex.setattribute
+           (         
+            luatexbase.attributes.l_@@_untagged_attr,1
+           )
+          tex.setattribute
+           (
+            "global",         
+            luatexbase.attributes.g_@@_mc_cnt_attr,-2 
+           )  
+        }
+     #1
+    \lua_now:e
+        {
+          tex.setattribute
+            (           
+              luatexbase.attributes.l_@@_untagged_attr,
+              -2147483647
+            )
+          tex.setattribute
+           (
+            "global",         
+            luatexbase.attributes.g_@@_mc_cnt_attr,
+            -2147483647 
+           )  
+        } 
+     \tag_mc_begin:n{}
+    }   
+%    \end{macrocode}
 
 % \subsection{Key definitions}
 % \begin{macro}

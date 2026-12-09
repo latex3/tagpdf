@@ -271,6 +271,7 @@ functions
 %    \begin{macrocode}
 local mctypeattributeid  = luatexbase.new_attribute ("g_@@_mc_type_attr")
 local mccntattributeid   = luatexbase.new_attribute ("g_@@_mc_cnt_attr")
+local mcuntaggedattribute  = luatexbase.new_attribute ("l__tag_untagged_attr")
 local structnumattributeid   = luatexbase.new_attribute ("g_@@_structnum_attr")
 local iwspaceOffattributeid = luatexbase.new_attribute ("g_@@_interwordspaceOff_attr")
 local iwspaceattributeid = luatexbase.new_attribute ("g_@@_interwordspace_attr")
@@ -323,6 +324,7 @@ local KERN           = node.id("kern")
 local PENALTY        = node.id("penalty")
 local LOCAL_PAR      = node.id("local_par")
 local MATH           = node.id("math")
+local WHATSIT        = node.id("whatsit")
 
 local NEXT = next
 local explicit_disc = 1
@@ -1237,17 +1239,31 @@ function ltx.@@.func.mark_page_elements (box,mcpagecnt,mccntprev,mcopen,name,mct
        end
        mcopen = mcopen + 1
       else
+       local untagged  = nodegetattribute(n,mcuntaggedattribute)
        if tagunmarkedbool.mode == truebool.mode then
         @@_log("INFO TAG-NOT-TAGGED: this has not been tagged, using artifact",2)
-        box.list = @@_insert_bmc_node (box.list,n,"Artifact")
-        mcopen = mcopen + 1
+        if untagged then 
+          @@_log("INFO TAG-IGNORED: this bmc/emc has not been tagged",2)
+        else          
+          box.list = @@_insert_bmc_node (box.list,n,"Artifact")
+          mcopen = mcopen + 1
+        end
        else
         @@_log("WARN TAG-NOT-TAGGED: this has not been tagged",1)
        end
       end
       mccntprev = mccnt
-     end
-    end -- end if
+     else 
+        -- check if that can happen!
+        local untagged  = nodegetattribute(n,mcuntaggedattribute)
+        if untagged and mcopen~=0 then             
+          @@_log("INFO TAG-IGNORED: closing emc before untagged bmc/emc",2)        
+          box.list=__tag_insert_emc_node (box.list,n)
+          mcopen = mcopen - 1
+          -- check what happens if there is more than one untagged
+        end      
+     end -- end if mccnt~=mccntprev then
+    end -- end if n.id == HLIST
   end -- end for
   if head then
     mccnthead, mctypehead,taghead = @@_get_mc_cnt_type_tag (head)
