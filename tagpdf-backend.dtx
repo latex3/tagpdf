@@ -979,7 +979,7 @@ local function @@_space_chars_shipout (box)
          @@_space_chars_shipout (n)
       elseif n.id == VLIST then -- enter the vlist
          @@_space_chars_shipout (n)
-      elseif n.id == GLUE then
+      elseif n.id == GLUE or n.id== WHATSIT then
         if ltx.@@.trace.showspaces and spaceattr==1  then
           @@_show_spacemark (head,n,"0 1 0")
         end
@@ -995,8 +995,15 @@ local function @@_space_chars_shipout (box)
             space_char.font=curfont
           end
           head, space = node.insert_before(head, n, space_char) --
-          n.width     = n.width - space.width
+          if n.width then
+            n.width     = n.width - space.width
+          else
+            local glue_node = nodenew("glue",0)
+            glue_node.width = -space.width
+            head, spaceglue = node.insert_before(head, space, glue_node) --
+          end
           space.attr  = n.attr
+          spaceglue.attr = n.attr
         end
       end
     end
