@@ -57,7 +57,7 @@
 % This is the main setup command to adapt the behaviour of tagpdf.
 % It can be used in the preamble and in the document 
 % (but not all keys make sense there).
-% It does nothing if tagging is not active. 
+% It does nothing if tagging is suspended. 
 % \end{function}
 %
 % \begin{function}{activate (setup-key)}
@@ -323,7 +323,7 @@
 %<*package>
 \RenewDocumentCommand \tagpdfsetup { m }
   {
-    \if_int_compare:w 0 < \l_@@_tag_stop_int
+    \if_int_compare:w 0 < \l_@@_tag_suspend_int
     \else: 
       \keys_set:nn { @@ / setup } { #1 } 
     \fi:

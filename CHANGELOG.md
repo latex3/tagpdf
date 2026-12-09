@@ -14,7 +14,7 @@ this project uses date-based 'snapshot' version identifiers.
  - use of unset variable, issue #153
  
 ### Changed
- - deactivate `\tagpdfsetup` if tagging is not active, tagging/1762  
+ - deactivate `\tagpdfsetup` if tagging is suspended, tagging/1762  
  
 ## [2026-11-15]
 Version 1.0j

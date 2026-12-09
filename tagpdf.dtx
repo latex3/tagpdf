@@ -65,8 +65,7 @@
 % and to identify which code is disabling the tagging.
 % The label is not expanded so can be a single token, e.g. |\caption|.
 % |\tag_suspend:n| and |\tag_resume:n| are the l3-layer variants of
-% |\SuspendTagging| and |\ResumeTagging| and will be provided by the kernel
-% in the next release.
+% |\SuspendTagging| and |\ResumeTagging|.
 % \end{function}
 %
 % \begin{function}{
@@ -551,9 +550,10 @@
 %
 % \begin{macro}{
 %   \tag_suspend:n,\tag_resume:n,
-%   \tag_stop:,\tag_start:,
-%   \tag_stop:n,\tag_start:n}
-% We need commands to stop tagging in some places.
+%   \tag_suspend:, \tag_resume:,
+%   \tag_stop: (deprecated),\tag_start: (deprecated),
+%   \tag_stop:n (deprecated),\tag_start:n (deprecated)}
+% We need commands to suspend tagging in some places.
 % They switch local booleans and also stop the counting of paragraphs.
 % The commands keep track of the nesting with a local
 % counter. Tagging only is only restarted at the outer level,
@@ -562,7 +562,7 @@
 % in debugging messages to allow to follow the nesting. The label is
 % not expand so can e.g. be a single command token.
 %
-% \begin{variable}{\l_@@_tag_stop_int}
+% \begin{variable}{\l_@@_tag_suspend_int}
 % When stop/start pairs are nested we do not want the inner
 % start command to restart tagging. To control this we use a
 % local int: The stop command will increase it. The starting
@@ -570,51 +570,25 @@
 % This will replace the label version.
 %    \begin{macrocode}
 %<*package|debug>
-%<package>\int_new:N \l_@@_tag_stop_int
+%<package>\int_new:N \l_@@_tag_suspend_int
 %    \end{macrocode}
 % \end{variable}
 %
 %    \begin{macrocode}
-\cs_set_protected:Npn \tag_stop:
-  {
-%<debug>     \msg_note:nne {tag / debug }{tag-suspend}{ \int_use:N \l_@@_tag_stop_int }
-    \int_incr:N \l_@@_tag_stop_int
-    \bool_set_false:N \l_@@_active_struct_bool
-    \bool_set_false:N \l_@@_active_mc_bool
-    \bool_set_false:N \l_@@_active_socket_bool
-    \@@_stop_para_ints:
-  }
-\cs_set_protected:Npn \tag_start:
-  {
-    \int_if_zero:nF { \l_@@_tag_stop_int } { \int_decr:N \l_@@_tag_stop_int }
-    \int_if_zero:nT { \l_@@_tag_stop_int }
-      {
-        \bool_set_true:N \l_@@_active_struct_bool
-        \bool_set_true:N \l_@@_active_mc_bool
-        \bool_set_true:N \l_@@_active_socket_bool
-        \@@_start_para_ints:
-      }
-%<debug>    \msg_note:nne {tag / debug }{tag-resume}{ \int_use:N \l_@@_tag_stop_int }
-  }
-\cs_set_eq:NN\tagstop\tag_stop:
-\cs_set_eq:NN\tagstart\tag_start:
-%    \end{macrocode}
-%    \begin{macrocode}
 \cs_set_protected:Npn \tag_suspend:n #1
   {
 %<debug>    \msg_note:nnee {tag / debug }{tag-suspend}
-%<debug>       { \int_use:N \l_@@_tag_stop_int }{\exp_not:n{#1}}
-    \int_incr:N \l_@@_tag_stop_int
+%<debug>       { \int_use:N \l_@@_tag_suspend_int }{\exp_not:n{#1}}
+    \int_incr:N \l_@@_tag_suspend_int
     \bool_set_false:N \l_@@_active_struct_bool
     \bool_set_false:N \l_@@_active_mc_bool
     \bool_set_false:N \l_@@_active_socket_bool
     \@@_stop_para_ints:
   }
-\cs_set_eq:NN \tag_stop:n \tag_suspend:n
 \cs_set_protected:Npn \tag_resume:n #1
   {
-    \int_if_zero:nF { \l_@@_tag_stop_int } { \int_decr:N \l_@@_tag_stop_int }
-    \int_if_zero:nT { \l_@@_tag_stop_int }
+    \int_if_zero:nF { \l_@@_tag_suspend_int } { \int_decr:N \l_@@_tag_suspend_int }
+    \int_if_zero:nT { \l_@@_tag_suspend_int }
       {
         \bool_set_true:N \l_@@_active_struct_bool
         \bool_set_true:N \l_@@_active_mc_bool
@@ -622,9 +596,17 @@
         \@@_start_para_ints:
       }
 %<debug>    \msg_note:nnee {tag / debug }{tag-resume}
-%<debug>       { \int_use:N \l_@@_tag_stop_int }{\exp_not:n{#1}}
+%<debug>       { \int_use:N \l_@@_tag_suspend_int }{\exp_not:n{#1}}
   }
+%    \end{macrocode}
+% Compatibility definitions.
+%    \begin{macrocode}
+\cs_set_protected:Npn\tag_stop: {\tag_suspend:n{}}  
+\cs_set_protected:Npn\tag_start: {\tag_resume:n{}}
+\cs_set_eq:NN\tagstop\tag_stop:
+\cs_set_eq:NN\tagstart\tag_start:
 \cs_set_eq:NN \tag_start:n \tag_resume:n
+\cs_set_eq:NN \tag_stop:n \tag_suspend:n
 %</package|debug>
 %<*base>
 \cs_new_protected:Npn \tag_stop:{}
@@ -633,11 +615,6 @@
 \cs_new_protected:Npn \tagstart{}
 \cs_new_protected:Npn \tag_stop:n  #1 {}
 \cs_new_protected:Npn \tag_start:n #1 {}
-%    \end{macrocode}
-% Until the commands are provided by the kernel we provide them here too
-%    \begin{macrocode}
-\cs_set_eq:NN \tag_suspend:n \tag_stop:n
-\cs_set_eq:NN \tag_resume:n  \tag_start:n
 %</base>
 %    \end{macrocode}
 % \end{macro}
