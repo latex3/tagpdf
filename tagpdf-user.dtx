@@ -317,13 +317,16 @@
 %    \end{macrocode}
 % \section{Setup and preamble commands}
 % \begin{macro}{\tagpdfsetup}
-% \changes{1.0k}{2026-12-09}{Deactivate if tagging is not active}
+% \changes{1.0k}{2026-12-09}{Deactivate if tagging is suspended}
 %    \begin{macrocode}
 %<base>\NewDocumentCommand \tagpdfsetup { m }{}
 %<*package>
 \RenewDocumentCommand \tagpdfsetup { m }
   {
-    \tag_if_active:T{\keys_set:nn { @@ / setup } { #1 }}
+    \if_int_compare:w 0 < \l_@@_tag_stop_int
+    \else: 
+      \keys_set:nn { @@ / setup } { #1 } 
+    \fi:
   }
 %</package>
 %    \end{macrocode}
