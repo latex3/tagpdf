@@ -984,7 +984,8 @@ local function @@_space_chars_shipout (box)
           @@_show_spacemark (head,n,"0 1 0")
         end
         if spaceattr==1  then
-          local space
+          local space          
+          local spaceglue
           local space_char = node.copy(default_space_char)
           local curfont    = nodegetattribute(n,iwfontattributeid)
           @@_log ("INFO SPACE-FUNCTION-FONT: ".. tostring(curfont),3)
@@ -1000,10 +1001,10 @@ local function @@_space_chars_shipout (box)
           else
             local glue_node = nodenew("glue",0)
             glue_node.width = -space.width
-            head, spaceglue = node.insert_before(head, space, glue_node) --
+            head, spaceglue = node.insert_before(head, n, glue_node) --
+            spaceglue.attr = n.attr
           end
-          space.attr  = n.attr
-          spaceglue.attr = n.attr
+          space.attr  = n.attr          
         end
       end
     end
