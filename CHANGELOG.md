@@ -12,6 +12,8 @@ this project uses date-based 'snapshot' version identifiers.
  - attribute class of header/footer
  - escaping of raw key in luatex, issue #154
  - use of unset variable, issue #153
+ - `\pdffakespace` inserted a break point in lualatex
+ - `\pdffakespace` errored in dvi-mode, tagging/1760
  
 ### Changed
  - deactivate `\tagpdfsetup` if tagging is suspended, tagging/1762  

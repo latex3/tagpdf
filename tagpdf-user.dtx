@@ -55,9 +55,9 @@
 % \cs{tagpdfsetup}\Arg{key val list}
 % \end{syntax}
 % This is the main setup command to adapt the behaviour of tagpdf.
-% It can be used in the preamble and in the document 
+% It can be used in the preamble and in the document
 % (but not all keys make sense there).
-% It does nothing if tagging is suspended. 
+% It does nothing if tagging is suspended.
 % \end{function}
 %
 % \begin{function}{activate (setup-key)}
@@ -170,23 +170,27 @@
 %
 % \subsection{Real space chars}
 % \begin{function}{\ensurespacechar}
-% This commands ensures that a real space char is inserted in 
-% formats that support this concept (lualatex and pdflatex in pdf mode) 
+% This commands ensures that a real space char is inserted in
+% formats that support this concept (lualatex and pdflatex in pdf mode)
 % if the creation of real space chars has been activated.
 % Unlike the primitive pdftex command (and its emulations)
-% it force a switch to horizontal mode first. 
-% In engines modes without space char support it inserts a dummy whatsit. 
+% it force a switch to horizontal mode first.
+% In engines modes without space char support it inserts a dummy whatsit.
 % It does not insert a visible space or glue and does not create a break points.
-% 
-%  
+%
+% The effect of using this command differs between the engines even if they
+% support real space chars! With lualatex it often leds to more real space
+% chars as with pdflatex if other spaces are around. So testing for the engine
+% can be needed if the numbers of real space chars matters.
+%
 % The kernel will provide a dummy definition starting with 2027-06-01.
 % \end{function}
-% 
+%
 % \begin{function}{\pdffakespace}
 % (lua-only) This provides a lua-version of the |\pdffakespace| primitive of
 % pdftex. The use of command is deprecated, it is recommended to use \cs{ensurespacechar}
 % instead. Unlike \cs{ensurespacechar} it doesn't switch into horizontal mode. If
-% tagging is active this can lead to untagged or artifacted spaces. 
+% tagging is active this can lead to untagged or artifacted spaces.
 % \end{function}
 %
 % \subsection{Tagging of paragraphs}
@@ -339,8 +343,8 @@
 \RenewDocumentCommand \tagpdfsetup { m }
   {
     \if_int_compare:w 0 < \l_@@_tag_suspend_int
-    \else: 
-      \keys_set:nn { @@ / setup } { #1 } 
+    \else:
+      \keys_set:nn { @@ / setup } { #1 }
     \fi:
   }
 %</package>
@@ -761,15 +765,15 @@
 
 % \subsection{Real space char}
 % \begin{macro}{\ensurespacechar}
-% 
+%
 %    \begin{macrocode}
 \providecommand\ensurespacechar{}
 \sys_if_engine_luatex:TF
  {
-  \cs_set_protected:Npn \ensurespacechar 
+  \cs_set_protected:Npn \ensurespacechar
    {
     \leavevmode\@@_ensurespacechar:
-   }  
+   }
  }
  {
    \sys_if_engine_pdftex:TF
@@ -783,7 +787,7 @@
          \cs_set_protected:Npn \ensurespacechar
           { \leavevmode\@kernel@whatsit }
        }
-    
+
     }
     {
       \cs_set_protected:Npn \ensurespacechar
@@ -792,32 +796,32 @@
  }
 %    \end{macrocode}
 % \end{macro}
-% 
+%
 % \begin{macro}{\pdffakespace}
-% We provide a luatex variant for |\pdffakespace|. 
+% We provide a luatex variant for |\pdffakespace|.
 % We also provide a no-op version for dvi mode.
-% The command does nothing in vertical mode. 
+% The command does nothing in vertical mode.
 %    \begin{macrocode}
 \providecommand\pdffakespace{}
 \sys_if_engine_luatex:TF
  {
-  \cs_set_protected:Npn \pdffakespace 
+  \cs_set_protected:Npn \pdffakespace
    {
     \@@_ensurespacechar:
-   }  
+   }
  }
  {
    \sys_if_engine_pdftex:TF
     {
       \sys_if_output_pdf:F
        {
-         \cs_set_protected:Npn \pdffakespace 
+         \cs_set_protected:Npn \pdffakespace
           { \@kernel@whatsit }
        }
-    
+
     }
     {
-      \cs_set_protected:Npn \pdffakespace 
+      \cs_set_protected:Npn \pdffakespace
           { \@kernel@whatsit }
     }
  }
@@ -868,7 +872,7 @@
 \tl_set:Nn  \l_@@_para_tag_default_tl      { \UseStructureName {para/textblock} }
 %    \end{macrocode}
 % The para-tag names are changed in some structures, so we store the default
-% values for messages, resets and places where we want to force the default names. 
+% values for messages, resets and places where we want to force the default names.
 %    \begin{macrocode}
 \AddToHookNext{class/before}
  {%
@@ -986,8 +990,8 @@
     para/tagging      .bool_set:N = \l_@@_para_bool,
     debug/show/para   .code:n     = {\bool_set_true:N \l_@@_para_show_bool},
     debug/show/paraOff.code:n     = {\bool_set_false:N \l_@@_para_show_bool},
-    para/tag          .code:n     = 
-      { 
+    para/tag          .code:n     =
+      {
         \tl_set:Nn \l_@@_para_tag_tl  {#1}% needed for compatibility with 2026-06-01
         \AssignStructureRole{para/textblock}{#1}
       },
@@ -1004,8 +1008,8 @@
 \keys_define:nn { tag / tool}
   {
     para/tagging   .bool_set:N = \l_@@_para_bool,
-    para/tag          .code:n     = 
-      { 
+    para/tag          .code:n     =
+      {
         \tl_set:Nn \l_@@_para_tag_tl  {#1}% needed for compatibility with 2026-06-01
         \AssignStructureRole{para/textblock}{#1}
       },
@@ -1656,9 +1660,9 @@
   {
     attach-css .bool_gset:N = \g_@@_css_bool,
     css-list .code:n =
-      { 
+      {
         \prop_gclear:N \g_@@_css_prop
-        \clist_map_inline:nn 
+        \clist_map_inline:nn
           { #1 }
           { \prop_gput:Nnn \g_@@_css_prop { ##1 }{true} }
       },
