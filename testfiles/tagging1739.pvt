@@ -1,0 +1,42 @@
+\DocumentMetadata{
+  uncompress,
+  tagging=on,
+  debug={log=vvv}
+}
+\input{regression-test}
+\documentclass{article}
+
+\usepackage[ocgcolorlinks]{hyperref}
+\begin{document}\pagestyle{empty}\START
+\ExplSyntaxOn
+
+\pdf_bdc:nn{OCX}{}
+a
+\pdf_emc:\par 
+
+aaaa\par
+
+\pdf_bdcobject:nn {OC}{__hyp/OCG/Print}\par
+
+a\pdf_emc:\par
+
+a\pdf_bdcobject:nn {OC}{__hyp/OCG/Print}
+a\pdf_emc: y\par
+
+\pdf_bdcobject:nn {OC}{__hyp/OCG/Print}
+\pdf_emc: y\par
+
+%\tagmcbegin{}
+aa
+
+\par 
+xxxx\pdf_mc_span:nn{/ActualText(b)}{c}xxx
+\newpage 
+
+\pdf_bdc:nn{OCX}{}
+a
+\pdf_emc:\par 
+
+
+\ExplSyntaxOff
+\end{document} 

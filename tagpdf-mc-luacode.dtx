@@ -45,7 +45,7 @@
 %    }^^A
 % }
 %
-% \date{Version 1.0j, released 2026-11-15}
+% \date{Version 1.0k, released 2026-12-14}
 % \maketitle
 % \begin{implementation}
 % The code is split into three parts: code shared by all engines,
@@ -85,11 +85,11 @@
 %    \begin{macrocode}
 %<@@=tag>
 %<*luamode>
-\ProvidesExplPackage {tagpdf-mc-code-lua} {2026-11-15} {1.0j}
+\ProvidesExplPackage {tagpdf-mc-code-lua} {2026-12-14} {1.0k}
   {tagpdf - mc code only for the luamode }
 %</luamode>
 %<*debug>
-\ProvidesExplPackage {tagpdf-debug-lua} {2026-11-15} {1.0j}
+\ProvidesExplPackage {tagpdf-debug-lua} {2026-12-14} {1.0k}
  {part of tagpdf - debugging code related to marking chunks - lua mode}
 %</debug>
 %    \end{macrocode}
@@ -404,6 +404,45 @@
 \cs_new:Npn \@@_get_data_mc_tag: { \g_@@_mc_key_tag_tl }
 %    \end{macrocode}
 % \end{macro}
+% \subsection{Untagged bdc/emc operators}
+% 
+% If other code uses commands like \cs{pdf_bdc:nn} or \cs{pdf_emc:} this should 
+% not be marked as artifacts to avoid faulty nesting.
+% 
+%    \begin{macrocode}
+\cs_new_protected:Nn \@@_untagged_bdcemc:n
+   {
+    \tag_mc_end:
+    \lua_now:e
+        {
+          tex.setattribute
+           (         
+            luatexbase.attributes.l_@@_untagged_attr,1
+           )
+          tex.setattribute
+           (
+            "global",         
+            luatexbase.attributes.g_@@_mc_cnt_attr,-2 
+           )  
+        }
+     #1
+    \lua_now:e
+        {
+          tex.setattribute
+            (           
+              luatexbase.attributes.l_@@_untagged_attr,
+              -2147483647
+            )
+          tex.setattribute
+           (
+            "global",         
+            luatexbase.attributes.g_@@_mc_cnt_attr,
+            -2147483647 
+           )  
+        } 
+     \tag_mc_begin:n{}
+    }   
+%    \end{macrocode}
 
 % \subsection{Key definitions}
 % \begin{macro}
@@ -434,7 +473,7 @@
         \tl_put_right:Ne \l_@@_mc_key_properties_tl { #1 }
         \lua_now:e
           {
-            ltx.@@.func.store_mc_data(\@@_get_mc_abs_cnt:,"raw","#1")
+            ltx.@@.func.store_mc_data(\@@_get_mc_abs_cnt:,"raw","\lua_escape:e{#1}")
           }
       },
     alt .code:n      = % Alt property
@@ -481,7 +520,7 @@
               { #1 }
               { default }
               { utf16/hex }
-            \tl_put_right:Nn \l_@@_mc_key_properties_tl { /Alt~< }
+            \tl_put_right:Nn \l_@@_mc_key_properties_tl { /ActualText~< }
             \tl_put_right:No \l_@@_mc_key_properties_tl { \l_@@_tmpa_str>~ }
             \lua_now:e
               {

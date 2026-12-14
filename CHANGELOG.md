@@ -5,6 +5,20 @@ All notable changes to the `tagpdf` package since the
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 this project uses date-based 'snapshot' version identifiers.
 
+## [2026-12-14]
+Version 1.0k
+### Fixed
+ - handling of css-list key
+ - error message if para counts are wrong
+ - attribute class of header/footer
+ - escaping of raw key in luatex, issue #154
+ - use of unset variable, issue #153
+ - `\pdffakespace` inserted a break point in lualatex
+ - `\pdffakespace` errored in dvi-mode, tagging/1760
+ 
+### Changed
+ - deactivate `\tagpdfsetup` if tagging is suspended, tagging/1762  
+ 
 ## [2026-11-15]
 Version 1.0j
 ### Changed

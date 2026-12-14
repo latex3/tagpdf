@@ -45,7 +45,7 @@
 %    }^^A
 % }
 %
-% \date{Version 1.0j, released 2026-11-15}
+% \date{Version 1.0k, released 2026-12-14}
 % \maketitle
 % \begin{documentation}
 % \begin{function}{activate/space (setup-key),interwordspace (deprecated)}
@@ -65,7 +65,7 @@
 %    \begin{macrocode}
 %<@@=tag>
 %<*header>
-\ProvidesExplPackage {tagpdf-space-code} {2026-11-15} {1.0j}
+\ProvidesExplPackage {tagpdf-space-code} {2026-12-14} {1.0k}
  {part of tagpdf - code related to real space chars}
 %</header>
 %    \end{macrocode}
@@ -148,17 +148,18 @@
 %    \end{macrocode}
 % \end{macro}
 %
-% \begin{macro}{\@@_fakespace:}
+% \begin{macro}{\@@_ensurespacechar:}
 % For luatex we need a command for the fake space as equivalent of the pdftex
 % primitive.
 %    \begin{macrocode}
 \sys_if_engine_luatex:T
   {
-    \cs_new_protected:Nn \@@_fakespace:
+    \cs_new_protected:Nn \@@_ensurespacechar:
       {
         \group_begin:
         \lua_now:e{ltx.@@.func.fakespace()}
-        \skip_horizontal:n{\c_zero_skip}
+        %\skip_horizontal:n{\c_zero_skip}
+        \@kernel@whatsit 
         \group_end:
       }
   }

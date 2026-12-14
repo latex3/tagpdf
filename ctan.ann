@@ -1,10 +1,14 @@
-## [2026-11-15]
-Version 1.0j
-
-### Changed
- - use a fix uri for the user name space instead of random numbers.
- - do not embed the css-files if the A-standard does not allow that tagging/1676
+## [2026-12-14]
+Version 1.0k
 
 ### Fixed
- - check for a missing tag didn't work properly
- - wrong variable name with `\tag_mc_new_stream:n`, issue #152
+ - handling of css-list key
+ - error message if para counts are wrong
+ - attribute class of header/footer
+ - escaping of raw key in luatex, issue #154
+ - use of unset variable, issue #153
+ - `\pdffakespace` inserted a break point in lualatex
+ - `\pdffakespace` errored in dvi-mode, tagging/1760
+ 
+### Changed
+ - deactivate `\tagpdfsetup` if tagging is suspended, tagging/1762  
