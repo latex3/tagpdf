@@ -5,7 +5,8 @@ All notable changes to the `tagpdf` package since the
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 this project uses date-based 'snapshot' version identifiers.
 
-## [Unreleased]
+## [2026-12-14]
+Version 1.0k
 ### Fixed
  - handling of css-list key
  - error message if para counts are wrong

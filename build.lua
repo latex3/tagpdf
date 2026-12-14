@@ -1,6 +1,6 @@
 -- Build script for tagpdf
-packageversion="1.0j"
-packagedate="2026-11-15"
+packageversion="1.0k"
+packagedate="2026-12-14"
 
 module   = "tagpdf"
 ctanpkg  = "tagpdf"

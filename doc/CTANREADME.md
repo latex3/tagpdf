@@ -1,6 +1,6 @@
 #tagpdf — A package to create tagged pdf
-Packageversion: 1.0j 
-Packagedate: 2026/11/15
+Packageversion: 1.0k 
+Packagedate: 2026/12/14
 Author: Ulrike Fischer, LaTeX Project Team
 
 ## License
