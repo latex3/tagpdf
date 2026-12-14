@@ -1408,11 +1408,18 @@
              { \l_@@_role_role_tmpa_tl }
        }
        {
-         \@@_role_add_tag:oooo
-          { \l_@@_role_tag_tmpa_tl }
-          { \l_@@_role_tag_namespace_tmpa_tl }
-          { \l_@@_role_role_tmpa_tl }
-          { \l_@@_role_role_namespace_tmpa_tl }
+         \clist_if_in:nVTF { pdf,pdf2 } \l_@@_role_tag_namespace_tmpa_tl
+           {
+             \msg_error:nne {tag}{namespace-standard}
+               { \l_@@_role_tag_namespace_tmpa_tl }
+           }
+           {
+             \@@_role_add_tag:oooo
+               { \l_@@_role_tag_tmpa_tl }
+               { \l_@@_role_tag_namespace_tmpa_tl }
+               { \l_@@_role_role_tmpa_tl }
+               { \l_@@_role_role_namespace_tmpa_tl }
+           }
        }
     }
    ,role/map-tags .choice:

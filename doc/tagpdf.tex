@@ -2277,12 +2277,10 @@ most cases do the right thing.
 \item[\PrintKeyName{tag}] This is the name of the new type as it
   should then be used in \cs{tagstructbegin}. See section \ref{sec:tagnames} regarding the syntax of the value. 
 
-\item[\PrintKeyName{tag-namespace}] This is the namespace of the new type. 
-    The value should be a shorthand of a namespace. The allowed values are 
-    currently |pdf|, |pdf2|, |mathml| and |user|. The default value (and 
-    recommended value for a new tag) is |user|. The public name of the user 
-    namespace is |tag/NS/user|. This can be used to reference the namespace 
-    e.g. in attributes. 
+\item[\PrintKeyName{tag-namespace}] This is the namespace of the new type.
+    For PDF 2.0, use |user| (the default), |mathml| or a declared custom namespace.
+    The namespaces |pdf| and |pdf2| are reserved for standard tags.
+    The public name |tag/NS/user| refers to the user namespace, for example in attributes.
 
 \item[\PrintKeyName{role}] This is the type the tag should be mapped
   too. In a PDF 1.7 or earlier this is normally a type from the |pdf|
