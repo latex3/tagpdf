@@ -2460,7 +2460,7 @@ current font to the dummy-space font and back again. This will make
 the \PDF{} larger. As \verb+\pdfinterwordspaceon+ is a primitive
 function it can't be fine tuned or adapted. You can only turn it on
 and off and insert manually such a space glyph with
-\verb+\pdffakespace+.
+the primitive \verb+\pdffakespace+ or with \cs{ensurespacechar}.
 
 With luatex (in luamode) |activate/spaces| is implemented with a
 Lua-function which is inserted in two callbacks and marks up the
@@ -2483,12 +2483,19 @@ the right number of spaces. The \PDF{} viewers I tried all copied four
 real space glyphs as one space. I only got the four spaces with the
 export to text or xml in Adobe Pro.
 
+\begin{docCommand}{ensurespacechar}{}\end{docCommand}
 \begin{docCommand}{pdffakespace}{}\end{docCommand}
+\cs{pdffakespace} is a pdftex primitive. It only
+works in pdf-mode, in dvi-mode the primitive errors. The command doesn't do anything in vertical mode but as it inserts a whatsits it can affect spacing.
+If \cs{DocumentMetadata} and so \pkg{tagpdf} is used the command is overloaded, it no longer errors in dvi-mode and it also works in luatex. 
 
+\cs{ensurespacechar} is a wrapper around  \cs{pdffakespace}. Differently to the primitive is always force horizontal mode first. 
 
-This is in pdftex a primitive. It inserts the dummy space glyph.
-\pkg{tagpdf} defines this command also for luatex -- attention if can
-perhaps insert break points.
+Both command insert a real space char: in pdflatex in pdf mode it inserts the dummy space glyph, in lualatex a real space char from the current font (if the font has such a char, if not a fall back is used). 
+
+If the command is surrounded by other spaces (glue or kerns) the number of resulting spaces depends on the engine -- an explicit \cs{ensurespacechar} typically leds to more spaces chars with lualatex. So an engine test can be needed to control the number
+of space characters. 
+
 
 \begin{docCommands}
  {
