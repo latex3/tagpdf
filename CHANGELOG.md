@@ -5,6 +5,11 @@ All notable changes to the `tagpdf` package since the
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 this project uses date-based 'snapshot' version identifiers.
 
+## [Unreleased]
+
+### Fixed 
+ - faulty parent-child warnings from `\tag_mc_begin_pop:n{}` with artifacts
+ 
 ## [2026-12-14]
 Version 1.0k
 ### Fixed

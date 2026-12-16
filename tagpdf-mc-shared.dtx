@@ -488,7 +488,16 @@
               }
               {
                 \@@_check_mc_pushed_popped:nn {popped}{\l_@@_tmpa_tl}
-                \tag_mc_begin:n {tag=\l_@@_tmpa_tl,#1}
+%    \end{macrocode}
+%  We test if an artifact has been push to avoid warnings from parent-child checks:
+%    \begin{macrocode}
+                \tl_if_eq:NnTF\l_@@_tmpa_tl{Artifact}
+                 {
+                   \tag_mc_begin:n {artifact}
+                 }
+                 {
+                   \tag_mc_begin:n {tag=\l_@@_tmpa_tl,#1}
+                 }  
               }
           }
           {
